@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://alphafold.ebi.ac.uk; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor y análisis de proteínas AlphaFold</title>
+<meta name="description" content="Carga un modelo de AlphaFold, míralo en 3D y analiza su confianza (pLDDT) residuo por residuo.">
+<style>body{margin:0;background:#0f1115;color:#eee;font:14px/1.4 system-ui,sans-serif;padding:14px}main{max-width:900px;margin:auto}
+p{color:#9aa1ad}input,button{padding:9px;border-radius:8px;border:1px solid #2b303a;background:#181b22;color:#eee;font-size:14px}input[type=file]{max-width:100%}
+#v{position:relative;height:55vh;border-radius:12px;overflow:hidden;background:#000}svg{width:100%;height:200px;background:#181b22;border-radius:10px}
+.k span{display:inline-block;margin-right:10px}a{color:#8cf}</style></head><body><main>
+<h1>Proteínas con AlphaFold</h1>
+<form id="f"><label>Código UniProt <input id="id" value="P01308" size="12" maxlength="14" autocomplete="off"></label> <button>Cargar</button></form>
+<p><label>o abre tu archivo .pdb / .cif (por ejemplo de AlphaFold Server): <input type="file" id="file" accept=".pdb,.cif"></label></p>
+<p id="st" role="status"></p><div id="v"></div>
+<p class="k"><span style="color:#1f6fd6">■ muy alta (&gt;90)</span><span style="color:#65cbf3">■ alta (70–90)</span><span style="color:#ffdb13">■ baja (50–70)</span><span style="color:#ff7d45">■ muy baja (&lt;50)</span></p>
+<h2>Confianza por residuo (pLDDT)</h2><svg id="g" role="img" aria-label="Confianza por residuo" preserveAspectRatio="none"></svg>
+<h2>Resumen</h2><p id="r"></p>
+<p>pLDDT mide la confianza de la predicción, no si la forma fue comprobada en laboratorio. Datos: <a href="https://alphafold.ebi.ac.uk" rel="noopener">AlphaFold DB</a> (CC BY 4.0). Visor: 3Dmol.js 2.4.2 (BSD-3).</p>
+</main>
+<script src="vendor/3Dmol-min.js"></script><script src="app.js"></script></body></html>
